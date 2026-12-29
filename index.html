@@ -1,1 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js 10-Stage 3D Racer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { overflow: hidden; background: #0a0c10; font-family: system-ui, -apple-system, sans-serif; color: #eef2f6; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      background: rgba(12, 16, 24, 0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      padding: 12px 14px; width: 320px; font-size: 12px;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .fps { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #4ade80; }
+    .fps.warn { color: #facc15; }
+    .fps.bad { color: #f87171; }
+    .btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    button {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;
+    }
+    button.active { background: #2563eb; color: #fff; border-color: #60a5fa; }
+    button:hover { filter: brightness(1.15); }
+    #speedo {
+      position: fixed; right: 16px; bottom: 16px; z-index: 10;
+      background: rgba(12, 16, 24, 0.78); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 12px 18px; text-align: right;
+    }
+    #speed-val { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    #photo-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      display: none; gap: 10px; align-items: center;
+      background: rgba(12, 16, 24, 0.88); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 10px 16px; font-size: 13px;
+    }
+    #photo-bar.visible { display: flex; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "three-mesh-bvh": "https://esm.sh/three-mesh-bvh@0.9.1?external=three",
+      "three-gpu-pathtracer": "https://esm.sh/three-gpu-pathtracer@0.0.24?external=three,three-mesh-bvh"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div class="row">
+      <div>
+        <div class="fps" id="fps-readout">60 FPS (16.7 ms)</div>
+        <div style="opacity:0.75" id="stage-label">Stage 10: All Active</div>
+      </div>
+      <div class="btn-group" id="quality-btns">
+        <button data-q="low">Low</button>
+        <button data-q="medium" class="active">Med</button>
+        <button data-q="high">High</button>
+      </div>
+    </div>
+    <div style="opacity:0.75; margin-bottom:4px;">Active Stage (keys 1–9, 0 = 10):</div>
+    <div class="btn-group" id="stage-btns"></div>
+    <div class="row" style="margin-top:8px; margin-bottom:0;">
+      <span style="opacity:0.7">WASD/Arrows · Space Drift · Q Quality</span>
+      <button id="photo-btn">Photo (P)</button>
+    </div>
+  </div>
 
+  <div id="speedo">
+    <div id="speed-val">0</div>
+    <div style="font-size:11px; opacity:0.7;">KM/H</div>
+  </div>
+
+  <div id="photo-bar">
+    <span id="pt-samples">Samples: 0</span>
+    <button id="capture-btn">Capture PNG</button>
+    <button id="exit-photo-btn">Resume Race (P)</button>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
